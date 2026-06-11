@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f6fbfd;
+  --foreground: #0c2a36;
 }
 
 @theme inline {
@@ -10,17 +10,102 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-}
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-aqua-50: #eef9fc;
+  --color-aqua-100: #d3eff7;
+  --color-aqua-200: #a7dded;
+  --color-aqua-300: #6ec3dd;
+  --color-aqua-400: #38a3c6;
+  --color-aqua-500: #1d83a8;
+  --color-aqua-600: #166888;
+  --color-aqua-700: #15536d;
+  --color-aqua-800: #16455a;
+  --color-aqua-900: #0c2a36;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
 }
+
+/* Markdown rendering for AquaBot replies */
+.aqua-prose {
+  line-height: 1.65;
+  word-break: break-word;
+}
+.aqua-prose > :first-child {
+  margin-top: 0;
+}
+.aqua-prose > :last-child {
+  margin-bottom: 0;
+}
+.aqua-prose p {
+  margin: 0.6em 0;
+}
+.aqua-prose h1,
+.aqua-prose h2,
+.aqua-prose h3 {
+  font-weight: 700;
+  color: var(--color-aqua-800);
+  line-height: 1.3;
+  margin: 0.9em 0 0.4em;
+}
+.aqua-prose h1 { font-size: 1.3rem; }
+.aqua-prose h2 { font-size: 1.15rem; }
+.aqua-prose h3 { font-size: 1.03rem; }
+.aqua-prose ul,
+.aqua-prose ol {
+  margin: 0.5em 0;
+  padding-left: 1.4em;
+}
+.aqua-prose ul { list-style: disc; }
+.aqua-prose ol { list-style: decimal; }
+.aqua-prose li { margin: 0.25em 0; }
+.aqua-prose li::marker { color: var(--color-aqua-400); }
+.aqua-prose strong { font-weight: 700; color: var(--color-aqua-900); }
+.aqua-prose em { font-style: italic; }
+.aqua-prose a {
+  color: var(--color-aqua-500);
+  text-decoration: underline;
+}
+.aqua-prose code {
+  background: var(--color-aqua-50);
+  border: 1px solid var(--color-aqua-100);
+  border-radius: 0.35rem;
+  padding: 0.1em 0.35em;
+  font-size: 0.88em;
+  font-family: var(--font-geist-mono), monospace;
+}
+.aqua-prose pre {
+  background: var(--color-aqua-900);
+  color: #e6f6fb;
+  border-radius: 0.6rem;
+  padding: 0.9em 1em;
+  overflow-x: auto;
+  margin: 0.7em 0;
+}
+.aqua-prose pre code {
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: inherit;
+}
+.aqua-prose blockquote {
+  border-left: 3px solid var(--color-aqua-200);
+  padding-left: 0.9em;
+  margin: 0.7em 0;
+  color: var(--color-aqua-700);
+}
+.aqua-prose table {
+  border-collapse: collapse;
+  margin: 0.7em 0;
+  width: 100%;
+}
+.aqua-prose th,
+.aqua-prose td {
+  border: 1px solid var(--color-aqua-100);
+  padding: 0.4em 0.6em;
+  text-align: left;
+}
+.aqua-prose th { background: var(--color-aqua-50); font-weight: 600; }
